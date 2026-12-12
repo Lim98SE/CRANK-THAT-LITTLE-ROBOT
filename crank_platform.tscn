@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cbnx8yqaerx3a"]
+
+[ext_resource type="Script" uid="uid://voe3lgrrtbtd" path="res://crank_platform.gd" id="1_3ol83"]
+[ext_resource type="Texture2D" uid="uid://nmghy2fxdgin" path="res://screw_platform.png" id="2_lpqc2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_38q0s"]
+texture = ExtResource("2_lpqc2")
+texture_margin_left = 8.0
+texture_margin_top = 12.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="CrankPlatform" type="AnimatableBody2D" unique_id=449328984]
+collision_layer = 32777
+collision_mask = 32777
+script = ExtResource("1_3ol83")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1810316810]
+
+[node name="Panel" type="Panel" parent="." unique_id=1149569831]
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_38q0s")
+
+[node name="Min" type="Marker2D" parent="." unique_id=1281717485]
+
+[node name="GhostPlat" type="Panel" parent="Min" unique_id=279204117]
+self_modulate = Color(1, 1, 1, 0.27058825)
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_38q0s")
+
+[node name="Max" type="Marker2D" parent="." unique_id=1742102161]
+
+[node name="GhostPlat" type="Panel" parent="Max" unique_id=1372337035]
+self_modulate = Color(1, 1, 1, 0.27058825)
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_38q0s")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=348624586]
+z_index = -1
+points = PackedVector2Array(0, 0, 0, 0)
+width = 4.0
+default_color = Color(0.101960786, 0.09803922, 0.19607843, 1)
+begin_cap_mode = 2
+end_cap_mode = 2

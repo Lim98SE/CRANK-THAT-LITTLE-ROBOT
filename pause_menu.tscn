@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dvnv173stbb0s"]
+
+[ext_resource type="Script" uid="uid://e2v3rgr3tjql" path="res://pause_menu.gd" id="1_05uyy"]
+[ext_resource type="FontFile" uid="uid://xydqk7s54pay" path="res://Square One.ttf" id="1_hdmo1"]
+[ext_resource type="Theme" uid="uid://cacemfe3wm6q5" path="res://menu_theme.tres" id="2_nwcfo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_38q0s"]
+font = ExtResource("1_hdmo1")
+font_size = 24
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=310830634]
+process_mode = 3
+layer = 9
+script = ExtResource("1_05uyy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=291743866]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45490196)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1717572796]
+z_index = 4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer" unique_id=610595050]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer" unique_id=1956355563]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=2139215380]
+layout_mode = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_38q0s")
+horizontal_alignment = 1
+
+[node name="Unpause" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1203789726]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_nwcfo")
+text = "Unpause"
+
+[node name="Restart" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1052334557]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_nwcfo")
+text = "Restart Level"
+
+[node name="Menu" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1549599550]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_nwcfo")
+text = "Main Menu"

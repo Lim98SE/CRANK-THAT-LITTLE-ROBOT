@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://uquxxt1fv1af"]
+
+[ext_resource type="Script" uid="uid://bhwwermwkjbql" path="res://crank_platform_base.gd" id="1_hgcje"]
+[ext_resource type="Texture2D" uid="uid://nmghy2fxdgin" path="res://screw_platform.png" id="2_5og2q"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_38q0s"]
+texture = ExtResource("2_5og2q")
+texture_margin_left = 8.0
+texture_margin_top = 12.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="CrankPlatform" type="AnimatableBody2D" unique_id=449328984]
+collision_layer = 32777
+collision_mask = 32777
+script = ExtResource("1_hgcje")
+speed_multiplyer = null
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1810316810]
+
+[node name="Panel" type="Panel" parent="." unique_id=1149569831]
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_38q0s")

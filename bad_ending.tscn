@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dlua6pcsqouq1"]
+
+[ext_resource type="Texture2D" uid="uid://dmljr1xwkf8is" path="res://bad_ending.png" id="1_lrv5w"]
+[ext_resource type="FontFile" uid="uid://don5xw5r0m6ab" path="res://JetBrainsMono-Regular.ttf" id="2_ipj1m"]
+[ext_resource type="Script" uid="uid://delcedyr4dsg" path="res://missed_chips.gd" id="3_ipj1m"]
+[ext_resource type="Script" uid="uid://cxcijn72rvx58" path="res://return_to_menu.gd" id="4_qfb3n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_38q0s"]
+font = ExtResource("2_ipj1m")
+font_size = 32
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.4745098)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lrv5w"]
+font = ExtResource("2_ipj1m")
+font_size = 24
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.4745098)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ym6uf"]
+font = ExtResource("2_ipj1m")
+font_size = 12
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+
+[node name="Node2D" type="Node2D" unique_id=1669035349]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=636011438]
+custom_maximum_size = Vector2(640, 360)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_lrv5w")
+
+[node name="Label" type="Label" parent="." unique_id=615024583]
+offset_left = 184.0
+offset_top = 8.0
+offset_right = 626.0
+offset_bottom = 51.0
+text = "You failed to escape..."
+label_settings = SubResource("LabelSettings_38q0s")
+
+[node name="Label3" type="Label" parent="." unique_id=237591462]
+offset_left = 184.0
+offset_top = 48.0
+offset_right = 626.0
+offset_bottom = 91.0
+text = "You missed 1000 chips."
+label_settings = SubResource("LabelSettings_lrv5w")
+horizontal_alignment = 2
+script = ExtResource("3_ipj1m")
+
+[node name="Label2" type="Label" parent="." unique_id=368814619]
+offset_left = 376.0
+offset_top = 336.0
+offset_right = 632.0
+offset_bottom = 353.0
+text = "Press SPACE to go back to the menu."
+label_settings = SubResource("LabelSettings_ym6uf")
+script = ExtResource("4_qfb3n")

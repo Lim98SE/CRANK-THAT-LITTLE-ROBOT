@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b46f1qoigf5jk"]
+
+[ext_resource type="Texture2D" uid="uid://ctekrdnewjhv6" path="res://gear.png" id="1_u3nac"]
+[ext_resource type="Script" uid="uid://d0to11ihm1gq5" path="res://gear.gd" id="2_y8ccp"]
+
+[node name="Gear" type="Sprite2D" unique_id=877047975]
+self_modulate = Color(0.17641911, 0.17641908, 0.17641908, 1)
+z_index = -1
+texture = ExtResource("1_u3nac")
+script = ExtResource("2_y8ccp")

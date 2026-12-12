@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://sulynhy7tig"]
+
+[ext_resource type="AudioStream" uid="uid://c2fgii67vurlp" path="res://Music/1. Title.mp3" id="2_3lj6o"]
+[ext_resource type="Theme" uid="uid://cacemfe3wm6q5" path="res://menu_theme.tres" id="3_3lj6o"]
+[ext_resource type="Script" uid="uid://cfj3vy5o4ni5v" path="res://volume_slider.gd" id="4_gc0em"]
+[ext_resource type="FontFile" uid="uid://don5xw5r0m6ab" path="res://JetBrainsMono-Regular.ttf" id="5_1k4ii"]
+[ext_resource type="Script" uid="uid://vb66ey6sdbg" path="res://fs_button.gd" id="5_71mqq"]
+[ext_resource type="Script" uid="uid://8ckv5umxot34" path="res://back_to_menu_button.gd" id="5_cj1lu"]
+[ext_resource type="Script" uid="uid://da1nqvj62flv1" path="res://kill_everything.gd" id="6_3j6r5"]
+[ext_resource type="AudioStream" uid="uid://kgsd2edvrqlh" path="res://open_door.mp3" id="6_6mhpt"]
+[ext_resource type="PackedScene" uid="uid://dnbvxcwvimbid" path="res://menu_bg.tscn" id="7_y43lv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nkug2"]
+font = ExtResource("5_1k4ii")
+
+[node name="Node2D" type="Node2D" unique_id=2055764069]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=352444683]
+stream = ExtResource("2_3lj6o")
+autoplay = true
+bus = &"Music"
+
+[node name="BackgroundLayer" parent="." unique_id=1585180192 instance=ExtResource("7_y43lv")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2049067941]
+layer = 8
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=1598011169]
+offset_right = 640.0
+offset_bottom = 360.0
+theme = ExtResource("3_3lj6o")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterContainer" unique_id=221162738]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/CenterContainer/VBoxContainer" unique_id=619479047]
+layout_mode = 2
+
+[node name="MusicSlider" type="HBoxContainer" parent="CanvasLayer/CenterContainer/VBoxContainer/PanelContainer" unique_id=1425786503]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/CenterContainer/VBoxContainer/PanelContainer/MusicSlider" unique_id=1128316567]
+layout_mode = 2
+text = "Music Volume"
+label_settings = SubResource("LabelSettings_nkug2")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/CenterContainer/VBoxContainer/PanelContainer/MusicSlider" unique_id=1996058804]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/margin_left = 16
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/CenterContainer/VBoxContainer/PanelContainer/MusicSlider/MarginContainer" unique_id=51717749]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 4
+step = 10.0
+script = ExtResource("4_gc0em")
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/CenterContainer/VBoxContainer" unique_id=410838547]
+layout_mode = 2
+
+[node name="SFXSlider" type="HBoxContainer" parent="CanvasLayer/CenterContainer/VBoxContainer/PanelContainer2" unique_id=348822619]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/CenterContainer/VBoxContainer/PanelContainer2/SFXSlider" unique_id=1537681976]
+layout_mode = 2
+text = "SFX Volume"
+label_settings = SubResource("LabelSettings_nkug2")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/CenterContainer/VBoxContainer/PanelContainer2/SFXSlider" unique_id=1917886125]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/margin_left = 16
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/CenterContainer/VBoxContainer/PanelContainer2/SFXSlider/MarginContainer" unique_id=584066020]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 4
+step = 10.0
+script = ExtResource("4_gc0em")
+type = 1
+
+[node name="Tick" type="AudioStreamPlayer" parent="CanvasLayer/CenterContainer/VBoxContainer/PanelContainer2/SFXSlider/MarginContainer/HSlider" unique_id=2055901794]
+stream = ExtResource("6_6mhpt")
+bus = &"SFX"
+
+[node name="CheckButton" type="CheckButton" parent="CanvasLayer/CenterContainer/VBoxContainer" unique_id=727389352]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1k4ii")
+text = "Fullscreen"
+script = ExtResource("5_71mqq")
+
+[node name="KillEverything" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer" unique_id=349784722]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1k4ii")
+text = "Erase all data"
+alignment = 0
+script = ExtResource("6_3j6r5")
+
+[node name="Button" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer" unique_id=2130435056]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1k4ii")
+text = "Back to main menu"
+alignment = 0
+script = ExtResource("5_cj1lu")

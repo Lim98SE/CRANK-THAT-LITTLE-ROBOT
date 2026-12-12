@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://du73spsdvxcb"]
+
+[ext_resource type="Texture2D" uid="uid://buv2ns6412q6f" path="res://logo.png" id="1_lti8b"]
+[ext_resource type="AudioStream" uid="uid://c2fgii67vurlp" path="res://Music/1. Title.mp3" id="2_ouk20"]
+[ext_resource type="PackedScene" uid="uid://1w3lr60tqcg8" path="res://crank_layer.tscn" id="3_mae5d"]
+[ext_resource type="FontFile" uid="uid://don5xw5r0m6ab" path="res://JetBrainsMono-Regular.ttf" id="4_4hy44"]
+[ext_resource type="Script" uid="uid://c8mb7gedrg1ra" path="res://menu.gd" id="4_ytr4m"]
+[ext_resource type="AudioStream" uid="uid://bcwtxhcckdywr" path="res://jump.mp3" id="6_kk3ma"]
+[ext_resource type="Script" uid="uid://csgyys58hjqs4" path="res://crank_fade.gd" id="6_l48gv"]
+[ext_resource type="PackedScene" uid="uid://dnbvxcwvimbid" path="res://menu_bg.tscn" id="7_ecwwl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_38q0s"]
+font = ExtResource("4_4hy44")
+font_size = 12
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.40784314)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hcqta"]
+font = ExtResource("4_4hy44")
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.42745098)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ytr4m"]
+font = ExtResource("4_4hy44")
+font_size = 8
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.42745098)
+
+[node name="Node2D" type="Node2D" unique_id=2055764069]
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=44611703]
+offset_right = 640.0
+offset_bottom = 288.0
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=1852768685]
+layout_mode = 2
+texture = ExtResource("1_lti8b")
+stretch_mode = 2
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=352444683]
+stream = ExtResource("2_ouk20")
+autoplay = true
+bus = &"Music"
+
+[node name="CrankLayer" parent="." unique_id=76743882 instance=ExtResource("3_mae5d")]
+angle_max = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1555722146]
+offset_left = 368.0
+offset_top = 304.0
+offset_right = 632.0
+offset_bottom = 352.0
+theme_override_constants/separation = -4
+alignment = 2
+script = ExtResource("4_ytr4m")
+
+[node name="Option" type="Label" parent="VBoxContainer" unique_id=99835381]
+layout_mode = 2
+text = "MENU OPTION 1"
+label_settings = SubResource("LabelSettings_38q0s")
+horizontal_alignment = 2
+
+[node name="Nope" type="AudioStreamPlayer" parent="VBoxContainer" unique_id=1531483302]
+stream = ExtResource("6_kk3ma")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="CrankLabel" type="Label" parent="." unique_id=1140950660]
+offset_top = 232.0
+offset_right = 125.0
+offset_bottom = 255.0
+text = "Click & drag!"
+label_settings = SubResource("LabelSettings_hcqta")
+script = ExtResource("6_l48gv")
+crank_range = 2.0
+target_value = 0.0
+
+[node name="CrankLabel2" type="Label" parent="." unique_id=395312644]
+offset_left = 136.0
+offset_top = 296.0
+offset_right = 261.0
+offset_bottom = 319.0
+text = "TUG to start!"
+label_settings = SubResource("LabelSettings_hcqta")
+script = ExtResource("6_l48gv")
+crank_range = 2.0
+
+[node name="SelectLabel" type="Label" parent="." unique_id=2049718966]
+offset_top = 347.0
+offset_right = 640.0
+offset_bottom = 359.0
+text = "SPACE to select"
+label_settings = SubResource("LabelSettings_ytr4m")
+horizontal_alignment = 1
+
+[node name="BackgroundLayer" parent="." unique_id=1585180192 instance=ExtResource("7_ecwwl")]

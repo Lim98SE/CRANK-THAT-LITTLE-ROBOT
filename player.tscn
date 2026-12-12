@@ -1,0 +1,345 @@
+[gd_scene format=3 uid="uid://dlnepwjgawqwk"]
+
+[ext_resource type="Script" uid="uid://cmk2inp8c5hck" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://cutjdsy84gg7d" path="res://player_head.png" id="2_hqtel"]
+[ext_resource type="Texture2D" uid="uid://b5fwhv6i2pqv6" path="res://player_piston.png" id="3_sweqy"]
+[ext_resource type="Texture2D" uid="uid://8rmrdbttiy24" path="res://wheel.png" id="4_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://4ik3lg0eug08" path="res://tweezer-arm.png" id="5_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://i8cxvse78i27" path="res://tweezer-center.png" id="5_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://540iuvhe230w" path="res://tweezer-hand.png" id="6_1jxqw"]
+[ext_resource type="AudioStream" uid="uid://bd6cb6e717nff" path="res://error.mp3" id="8_dw050"]
+[ext_resource type="AudioStream" uid="uid://dxmibttvyqykt" path="res://engine_sputter.mp3" id="9_b26j0"]
+[ext_resource type="AudioStream" uid="uid://bcwtxhcckdywr" path="res://jump.mp3" id="9_n7ghd"]
+[ext_resource type="AudioStream" uid="uid://bcgaco3fgr1vk" path="res://player_engine.mp3" id="11_nvl01"]
+[ext_resource type="AudioStream" uid="uid://duulc2pug3rnx" path="res://brake.mp3" id="12_ivps1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_38q0s"]
+radius = 7.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hqtel"]
+particle_flag_disable_z = true
+direction = Vector3(-1, -1, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 100, 0)
+scale_min = 0.099999994
+color = Color(0.3529412, 0.77254903, 0.30980393, 1)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hcqta"]
+radius = 5.0
+height = 28.0
+
+[sub_resource type="Animation" id="Animation_b26j0"]
+resource_name = "Drop"
+length = 4.0
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tweezers:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 2, 3.5, 4),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -572), Vector2(0, -60), Vector2(0, -60), Vector2(0, -512)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Tweezers/Center/TweezerHandL:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 2, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.10471975511965978, 0.10471976, 0.7853981633974483]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Tweezers/Center/TweezerHandR:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 2, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.10471975511965978, -0.10471976, -0.7853981633974483]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SpriteRoot:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, -502), Vector2(0, 10)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"respawn"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_1jxqw"]
+resource_name = "Grab"
+length = 4.0
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tweezers:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 3, 4),
+"transitions": PackedFloat32Array(0.5, 1, 2, 1),
+"update": 0,
+"values": [Vector2(0, -500), Vector2(0, -60), Vector2(0, -60), Vector2(0, -572)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Tweezers/Center/TweezerHandL:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, -2, 1),
+"update": 0,
+"values": [0.7853981633974483, 0.7853982, 0.10471975511965978]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Tweezers/Center/TweezerHandR:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, -2, 1),
+"update": 0,
+"values": [-0.7853981633974483, -0.7853981633974483, -0.10471975511965978]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SpriteRoot:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3, 4),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(0, 10), Vector2(0, 10), Vector2(0, -502)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"goto_spawn"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_dw050"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tweezers:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -500)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Tweezers/Center/TweezerHandL:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Tweezers/Center/TweezerHandR:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SpriteRoot:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 10)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b26j0"]
+_data = {
+&"Drop": SubResource("Animation_b26j0"),
+&"Grab": SubResource("Animation_1jxqw"),
+&"RESET": SubResource("Animation_dw050")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ivps1"]
+random_pitch = 1.2599211
+streams_count = 1
+stream_0/stream = ExtResource("9_n7ghd")
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1032159843]
+z_index = 1
+floor_max_angle = 1.0471976
+platform_on_leave = 2
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=817287063]
+shape = SubResource("CapsuleShape2D_38q0s")
+
+[node name="SpriteRoot" type="Node2D" parent="." unique_id=1694901628]
+position = Vector2(0, 10)
+
+[node name="Wheel" type="Sprite2D" parent="SpriteRoot" unique_id=373066321]
+unique_name_in_owner = true
+texture = ExtResource("4_2hs0m")
+
+[node name="GoopSlide" type="GPUParticles2D" parent="SpriteRoot/Wheel" unique_id=1643374879]
+show_behind_parent = true
+position = Vector2(-4, 6)
+emitting = false
+amount = 100
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_hqtel")
+
+[node name="Piston" type="Sprite2D" parent="SpriteRoot" unique_id=1978968530]
+unique_name_in_owner = true
+position = Vector2(0, -8)
+texture = ExtResource("3_sweqy")
+
+[node name="Head" type="Sprite2D" parent="SpriteRoot" unique_id=1374043750]
+unique_name_in_owner = true
+position = Vector2(0, -11)
+texture = ExtResource("2_hqtel")
+offset = Vector2(0, -6)
+hframes = 2
+
+[node name="GoopChecker" type="RayCast2D" parent="." unique_id=517814097]
+position = Vector2(0, 14)
+target_position = Vector2(0, 4)
+collision_mask = 2
+
+[node name="PlatformChecker" type="RayCast2D" parent="." unique_id=2013237228]
+position = Vector2(0, 14)
+target_position = Vector2(0, 4)
+collision_mask = 8
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1728531883]
+current = true
+
+[node name="DeathChecker" type="Area2D" parent="." unique_id=1197467592]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathChecker" unique_id=538662186]
+shape = SubResource("CapsuleShape2D_hcqta")
+
+[node name="Tweezers" type="Node2D" parent="." unique_id=1299458640]
+position = Vector2(0, -500)
+
+[node name="Arm" type="Sprite2D" parent="Tweezers" unique_id=1452938028]
+texture_repeat = 2
+position = Vector2(0, -8)
+texture = ExtResource("5_1jxqw")
+centered = false
+offset = Vector2(-4, -1024)
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 1024)
+
+[node name="Center" type="Sprite2D" parent="Tweezers" unique_id=1445143986]
+texture = ExtResource("5_2hs0m")
+
+[node name="TweezerHandL" type="Sprite2D" parent="Tweezers/Center" unique_id=115380928]
+show_behind_parent = true
+texture = ExtResource("6_1jxqw")
+centered = false
+offset = Vector2(-32, -6)
+
+[node name="TweezerHandR" type="Sprite2D" parent="Tweezers/Center" unique_id=1259380113]
+show_behind_parent = true
+texture = ExtResource("6_1jxqw")
+centered = false
+offset = Vector2(0, -6)
+flip_h = true
+
+[node name="TweezerAnim" type="AnimationPlayer" parent="." unique_id=650896958]
+libraries/ = SubResource("AnimationLibrary_b26j0")
+
+[node name="Error" type="AudioStreamPlayer" parent="." unique_id=629412841]
+stream = ExtResource("8_dw050")
+bus = &"SFX"
+
+[node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1423007750]
+stream = SubResource("AudioStreamRandomizer_ivps1")
+bus = &"SFX"
+
+[node name="EngineIdle" type="AudioStreamPlayer" parent="." unique_id=296360055]
+stream = ExtResource("9_b26j0")
+volume_db = -10.0
+autoplay = true
+bus = &"SFX"
+
+[node name="EngineRun" type="AudioStreamPlayer" parent="." unique_id=1952320385]
+stream = ExtResource("11_nvl01")
+volume_db = -10.0
+pitch_scale = 0.01
+autoplay = true
+bus = &"SFX"
+
+[node name="Brakes" type="AudioStreamPlayer" parent="." unique_id=188176412]
+stream = ExtResource("12_ivps1")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="CrateChecker" type="RayCast2D" parent="." unique_id=401018034]
+position = Vector2(0, 5)
+target_position = Vector2(32, 16)
+collision_mask = 32768

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dsoft7xjk0ljv"]
+
+[ext_resource type="Texture2D" uid="uid://bwq5ksybb08xm" path="res://checkpoint.png" id="1_luqgl"]
+[ext_resource type="Script" uid="uid://c84sdijeimm3m" path="res://checkpoint.gd" id="1_r6hke"]
+[ext_resource type="AudioStream" uid="uid://kgsd2edvrqlh" path="res://open_door.mp3" id="3_tnhlw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38q0s"]
+size = Vector2(48, 72)
+
+[node name="Checkpoint" type="Area2D" unique_id=1938958124]
+script = ExtResource("1_r6hke")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1208451214]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_38q0s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=229474618]
+texture = ExtResource("1_luqgl")
+hframes = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1155252242]
+stream = ExtResource("3_tnhlw")
+bus = &"SFX"

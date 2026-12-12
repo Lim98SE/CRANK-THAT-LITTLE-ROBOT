@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://mlghe2dujxen"]
+
+[ext_resource type="Script" uid="uid://dq0jkcurublht" path="res://end_trigger.gd" id="1_r8pib"]
+
+[node name="EndTrigger" type="Area2D" unique_id=338493708]
+script = ExtResource("1_r8pib")

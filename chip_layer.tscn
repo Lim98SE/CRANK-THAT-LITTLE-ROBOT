@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://ck4wadslix4oc"]
+
+[ext_resource type="Script" uid="uid://c85f4e0tun2u6" path="res://chip_container.gd" id="1_ixqkd"]
+[ext_resource type="Texture2D" uid="uid://defymys8a0kiy" path="res://smallChip.png" id="1_uyr5o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixqkd"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onpbn"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cphst"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nk0wr"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvpuv"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dq45t"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60a1s"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1faw"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jvl1"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vtnj"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6hfx"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(48, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q67hu"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(72, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tboxr"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(0, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avma6"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(24, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h835n"]
+atlas = ExtResource("1_uyr5o")
+region = Rect2(48, 72, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_38q0s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixqkd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onpbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cphst")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nk0wr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvpuv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dq45t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60a1s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1faw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jvl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vtnj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6hfx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q67hu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tboxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avma6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h835n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="Animation" id="Animation_ixqkd"]
+resource_name = "GotChip"
+length = 5.0
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChipContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 4, 5),
+"transitions": PackedFloat32Array(0.5, 1, 2, 1),
+"update": 0,
+"values": [Vector2(544, 376), Vector2(544, 328), Vector2(544, 328), Vector2(544, 376)]
+}
+
+[sub_resource type="Animation" id="Animation_onpbn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChipContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(544, 376)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cphst"]
+_data = {
+&"GotChip": SubResource("Animation_ixqkd"),
+&"RESET": SubResource("Animation_onpbn")
+}
+
+[node name="ChipLayer" type="CanvasLayer" unique_id=1223361835]
+
+[node name="ChipContainer" type="Node2D" parent="." unique_id=1429239606]
+position = Vector2(544, 376)
+script = ExtResource("1_ixqkd")
+
+[node name="Chip1" type="AnimatedSprite2D" parent="ChipContainer" unique_id=99138158]
+sprite_frames = SubResource("SpriteFrames_38q0s")
+autoplay = "default"
+frame = 4
+centered = false
+
+[node name="Chip2" type="AnimatedSprite2D" parent="ChipContainer" unique_id=100675753]
+position = Vector2(32, 0)
+sprite_frames = SubResource("SpriteFrames_38q0s")
+autoplay = "default"
+frame = 2
+centered = false
+
+[node name="Chip3" type="AnimatedSprite2D" parent="ChipContainer" unique_id=2108789420]
+position = Vector2(64, 0)
+sprite_frames = SubResource("SpriteFrames_38q0s")
+autoplay = "default"
+centered = false
+
+[node name="Animations" type="AnimationPlayer" parent="ChipContainer" unique_id=369234388]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_cphst")

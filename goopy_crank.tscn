@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://202llgvtwkil"]
+
+[ext_resource type="PackedScene" uid="uid://cbnx8yqaerx3a" path="res://crank_platform.tscn" id="1_8vu4t"]
+[ext_resource type="StyleBox" uid="uid://bdddebvm4lsh8" path="res://goopy_sbox.tres" id="2_juk56"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_juk56"]
+friction = 0.0
+
+[node name="CrankPlatform" unique_id=449328984 instance=ExtResource("1_8vu4t")]
+collision_layer = 32779
+collision_mask = 32779
+physics_material_override = SubResource("PhysicsMaterial_juk56")
+
+[node name="Panel" parent="." index="1" unique_id=1149569831]
+offset_left = -64.0
+offset_top = -16.0
+offset_right = 64.0
+offset_bottom = 16.0
+theme_override_styles/panel = ExtResource("2_juk56")
+
+[node name="GhostPlat" parent="Min" parent_id_path=PackedInt32Array(1281717485) index="0" unique_id=279204117]
+offset_left = -64.0
+offset_top = -16.0
+offset_right = 64.0
+offset_bottom = 16.0
+theme_override_styles/panel = ExtResource("2_juk56")
+
+[node name="GhostPlat" parent="Max" parent_id_path=PackedInt32Array(1742102161) index="0" unique_id=1372337035]
+offset_left = -64.0
+offset_top = -16.0
+offset_right = 64.0
+offset_bottom = 16.0
+theme_override_styles/panel = ExtResource("2_juk56")

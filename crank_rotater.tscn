@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ctsjwiosvwyem"]
+
+[ext_resource type="Script" uid="uid://dg0wtsr682gj0" path="res://crank_rotater.gd" id="1_okcr6"]
+
+[node name="CrankRotater" type="Node2D" unique_id=1109588651]
+z_index = -1
+script = ExtResource("1_okcr6")

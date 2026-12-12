@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dnbvxcwvimbid"]
+
+[ext_resource type="Texture2D" uid="uid://dvybhx17he282" path="res://bg_wave.png" id="1_4s28h"]
+[ext_resource type="Texture2D" uid="uid://bb36n14mqawqi" path="res://solid_gear.png" id="1_e25c7"]
+[ext_resource type="Script" uid="uid://cd32akphy5mdn" path="res://menu_gear.gd" id="2_4s28h"]
+[ext_resource type="Script" uid="uid://c4lv8eci6xaev" path="res://bg_mountain.gd" id="2_62hxs"]
+
+[node name="BackgroundLayer" type="CanvasLayer" unique_id=1585180192]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1202142592]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05490196, 0.02745098, 0.105882354, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1321936501]
+modulate = Color(0.053652383, 0.0040693916, 0.09205074, 1)
+texture_repeat = 2
+position = Vector2(0, 104)
+texture = ExtResource("1_4s28h")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 258)
+script = ExtResource("2_62hxs")
+direction = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=9509780]
+modulate = Color(0.0075674755, 0.005191391, 0.045525275, 1)
+texture_repeat = 2
+position = Vector2(0, 216)
+scale = Vector2(3, 3)
+texture = ExtResource("1_4s28h")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 217, 86)
+script = ExtResource("2_62hxs")
+
+[node name="Gear" type="Sprite2D" parent="." unique_id=575539074]
+modulate = Color(0.030837836, 0.020145882, 0.078705736, 1)
+position = Vector2(8, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("1_e25c7")
+script = ExtResource("2_4s28h")
+
+[node name="Gear2" type="Sprite2D" parent="." unique_id=154658354]
+modulate = Color(0.030837836, 0.020145882, 0.078705736, 1)
+position = Vector2(640, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("1_e25c7")
+script = ExtResource("2_4s28h")
+direction = -1

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dws3g8g3aonii"]
+
+[ext_resource type="Script" uid="uid://cvsnwffv0oegk" path="res://channel_monitor.gd" id="1_a4cht"]
+
+[node name="ChannelMonitor" type="ColorRect" unique_id=2005101157]
+custom_minimum_size = Vector2(4, 4)
+offset_right = 4.0
+offset_bottom = 4.0
+script = ExtResource("1_a4cht")

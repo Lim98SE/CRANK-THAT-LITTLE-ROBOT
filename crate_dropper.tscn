@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cnpdytdcare1f"]
+
+[ext_resource type="Texture2D" uid="uid://c7k2ao57t5t5i" path="res://crate_dropper.png" id="1_27vn7"]
+[ext_resource type="Script" uid="uid://p1f5rielder8" path="res://crate_dropper.gd" id="1_nxl50"]
+
+[node name="CrateDropper" type="Sprite2D" unique_id=193549817]
+z_index = 1
+texture = ExtResource("1_27vn7")
+script = ExtResource("1_nxl50")

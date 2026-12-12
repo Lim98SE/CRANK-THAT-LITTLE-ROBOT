@@ -1,0 +1,14 @@
+[gd_resource type="Theme" format=3 uid="uid://cacemfe3wm6q5"]
+
+[ext_resource type="FontFile" uid="uid://don5xw5r0m6ab" path="res://JetBrainsMono-Regular.ttf" id="1_gmdkk"]
+[ext_resource type="StyleBox" uid="uid://dkfgqbug7ovuc" path="res://pause_hover.tres" id="2_1n8dl"]
+[ext_resource type="StyleBox" uid="uid://b5xekj0x7s760" path="res://pause_normal.tres" id="3_wrbx1"]
+
+[resource]
+Button/fonts/font = ExtResource("1_gmdkk")
+Button/styles/focus = ExtResource("2_1n8dl")
+Button/styles/hover = ExtResource("2_1n8dl")
+Button/styles/hover_pressed = ExtResource("2_1n8dl")
+Button/styles/normal = ExtResource("3_wrbx1")
+Button/styles/pressed = ExtResource("2_1n8dl")
+PanelContainer/styles/panel = ExtResource("3_wrbx1")

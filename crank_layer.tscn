@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://1w3lr60tqcg8"]
+
+[ext_resource type="Script" uid="uid://cr6tcryshm76e" path="res://crank_layer.gd" id="1_0m8rr"]
+[ext_resource type="Script" uid="uid://wsw7dbj266l3" path="res://crank_root.gd" id="1_rgjnr"]
+[ext_resource type="Texture2D" uid="uid://b71151x737rv2" path="res://icons.png" id="2_4j8n4"]
+[ext_resource type="Texture2D" uid="uid://bl0oojcrv4wyf" path="res://ball.png" id="2_gsal6"]
+[ext_resource type="AudioStream" uid="uid://bm28h134m2nf0" path="res://snap.wav" id="2_sd7vw"]
+[ext_resource type="AudioStream" uid="uid://dgn7y3c5agjqw" path="res://lockIn.wav" id="3_etxho"]
+[ext_resource type="FontFile" uid="uid://byqbfmsj4g6fd" path="res://digits.png" id="4_xp6yl"]
+[ext_resource type="AudioStream" uid="uid://532muwvv1igu" path="res://launch.wav" id="7_cq4nk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_38q0s"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4j8n4"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hcqta"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+expand_margin_bottom = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_38q0s"]
+font = ExtResource("4_xp6yl")
+font_size = 8
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_axk3c"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("2_sd7vw")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4j8n4"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("3_etxho")
+
+[node name="CrankLayer" type="CanvasLayer" unique_id=76743882]
+script = ExtResource("1_0m8rr")
+
+[node name="CrankRoot" type="Node2D" parent="." unique_id=83710686]
+position = Vector2(36, 339)
+script = ExtResource("1_rgjnr")
+
+[node name="Line2D2" type="Line2D" parent="CrankRoot" unique_id=658315186]
+width = 12.0
+default_color = Color(0.07450981, 0.07450981, 0.07450981, 1)
+
+[node name="Line2D" type="Line2D" parent="CrankRoot" unique_id=877614511]
+default_color = Color(0.25882354, 0.29803923, 0.43137255, 1)
+
+[node name="CrankHandle" type="Sprite2D" parent="CrankRoot" unique_id=1876014667]
+position = Vector2(64, 0)
+texture = ExtResource("2_gsal6")
+
+[node name="CrankValueRoot" type="Node2D" parent="CrankRoot" unique_id=2108804262]
+
+[node name="Panel" type="Panel" parent="CrankRoot/CrankValueRoot" unique_id=745533202]
+clip_children = 2
+offset_left = -32.0
+offset_top = 8.0
+offset_right = 32.0
+offset_bottom = 16.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_38q0s")
+
+[node name="Needle" type="Panel" parent="CrankRoot/CrankValueRoot/Panel" unique_id=1957739720]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 32.0
+offset_top = 1.0
+offset_right = 33.0
+offset_bottom = 7.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4j8n4")
+
+[node name="RunIcon" type="Sprite2D" parent="CrankRoot/CrankValueRoot" unique_id=177116462]
+visible = false
+position = Vector2(38, 12)
+texture = ExtResource("2_4j8n4")
+hframes = 2
+
+[node name="JumpIcon" type="Sprite2D" parent="CrankRoot/CrankValueRoot" unique_id=44082058]
+visible = false
+position = Vector2(-37, 12)
+texture = ExtResource("2_4j8n4")
+hframes = 2
+frame = 1
+
+[node name="CrankValue" type="PanelContainer" parent="CrankRoot/CrankValueRoot" unique_id=923069048]
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 16.0
+offset_bottom = 8.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hcqta")
+
+[node name="ValueLabel" type="Label" parent="CrankRoot/CrankValueRoot/CrankValue" unique_id=755309666]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+text = "1"
+label_settings = SubResource("LabelSettings_38q0s")
+horizontal_alignment = 1
+
+[node name="Snap" type="AudioStreamPlayer" parent="CrankRoot" unique_id=646884745]
+stream = SubResource("AudioStreamRandomizer_axk3c")
+max_polyphony = 8
+bus = &"SFX"
+
+[node name="LockIn" type="AudioStreamPlayer" parent="CrankRoot" unique_id=958429740]
+stream = SubResource("AudioStreamRandomizer_4j8n4")
+max_polyphony = 8
+bus = &"SFX"
+
+[node name="Eleven" type="AudioStreamPlayer" parent="CrankRoot" unique_id=955784088]
+stream = ExtResource("7_cq4nk")
+max_polyphony = 8
+bus = &"SFX"

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dcyoekt4pjsdx"]
+
+[ext_resource type="Texture2D" uid="uid://c03t8eavr7vj7" path="res://goop_pipe.png" id="1_7lp7q"]
+[ext_resource type="Script" uid="uid://1iavhfgkbmxt" path="res://goop_pipe.gd" id="2_32k2s"]
+[ext_resource type="Texture2D" uid="uid://dktmyvw26bchx" path="res://goop_waterfall.png" id="2_s5n36"]
+
+[node name="GoopPipe" type="Sprite2D" unique_id=1757857221]
+texture = ExtResource("1_7lp7q")
+script = ExtResource("2_32k2s")
+
+[node name="Waterfall" type="Sprite2D" parent="." unique_id=161126206]
+show_behind_parent = true
+z_index = -5
+texture_repeat = 2
+position = Vector2(-48, -27)
+texture = ExtResource("2_s5n36")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 0, 54)
+
+[node name="CenterChecker" type="RayCast2D" parent="." unique_id=857999199]
+target_position = Vector2(300, 0)
+collision_mask = 256

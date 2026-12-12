@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b4651f4k7dfl6"]
+
+[ext_resource type="Script" uid="uid://b8dscfn7mrsxi" path="res://door.gd" id="1_0phs7"]
+[ext_resource type="Texture2D" uid="uid://ci7xumf2kxu17" path="res://door.png" id="2_v6xrn"]
+[ext_resource type="AudioStream" uid="uid://kgsd2edvrqlh" path="res://open_door.mp3" id="3_50cdl"]
+[ext_resource type="AudioStream" uid="uid://b6aq3sl5mx6ad" path="res://door_close.mp3" id="4_y5njw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38q0s"]
+size = Vector2(16, 64)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_38q0s"]
+bg_color = Color(0.07450981, 0.07450981, 0.07450981, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v6xrn"]
+bg_color = Color(0.3529412, 0.77254903, 0.30980393, 1)
+
+[node name="Door" type="StaticBody2D" unique_id=776786649]
+collision_layer = 32769
+collision_mask = 32769
+script = ExtResource("1_0phs7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1925273013]
+shape = SubResource("RectangleShape2D_38q0s")
+
+[node name="Countdown" type="Timer" parent="." unique_id=394544698]
+wait_time = 5.0
+one_shot = true
+
+[node name="PlayerChecker" type="Area2D" parent="." unique_id=1150883521]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerChecker" unique_id=1366480098]
+shape = SubResource("RectangleShape2D_38q0s")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=859756915]
+texture = ExtResource("2_v6xrn")
+hframes = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=657955060]
+offset_left = -5.0
+offset_top = -31.0
+offset_right = 5.0
+offset_bottom = -30.0
+theme_override_styles/background = SubResource("StyleBoxFlat_38q0s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_v6xrn")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Open" type="AudioStreamPlayer2D" parent="." unique_id=1096039932]
+stream = ExtResource("3_50cdl")
+
+[node name="Close" type="AudioStreamPlayer2D" parent="." unique_id=1556897310]
+stream = ExtResource("4_y5njw")

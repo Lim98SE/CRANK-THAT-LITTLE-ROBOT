@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://byqbfmsj4g6fd"
+path="res://.godot/imported/digits.png-70b94ee7ddf27fdf79aee97efbcacfe1.fontdata"
+
+[deps]
+
+source_file="res://digits.png"
+dest_files=["res://.godot/imported/digits.png-70b94ee7ddf27fdf79aee97efbcacfe1.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("\'0\'-\'9\'", "\':\'", "\'.\'")
+kerning_pairs=PackedStringArray()
+columns=12
+rows=1
+image_margin=Rect2i(0, 0, 0, 0)
+character_margin=Rect2i(0, 0, 0, 0)
+ascent=0
+descent=0
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dh8rd0u2aomao"]
+
+[ext_resource type="Script" uid="uid://bhwwermwkjbql" path="res://crank_platform_base.gd" id="1_m0noa"]
+[ext_resource type="StyleBox" uid="uid://bdddebvm4lsh8" path="res://goopy_sbox.tres" id="2_m0noa"]
+
+[node name="GoopyPlatform" type="AnimatableBody2D" unique_id=449328984]
+collision_layer = 32779
+collision_mask = 32779
+script = ExtResource("1_m0noa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1810316810]
+
+[node name="Panel" type="Panel" parent="." unique_id=1149569831]
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = ExtResource("2_m0noa")

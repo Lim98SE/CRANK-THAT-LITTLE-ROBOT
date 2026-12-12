@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dshkr0kn0y6ck"]
+
+[ext_resource type="Texture2D" uid="uid://dl257tugc7dj7" path="res://good_ending.png" id="1_hoaxh"]
+[ext_resource type="FontFile" uid="uid://don5xw5r0m6ab" path="res://JetBrainsMono-Regular.ttf" id="2_ym6uf"]
+[ext_resource type="Script" uid="uid://cxcijn72rvx58" path="res://return_to_menu.gd" id="3_rg0k8"]
+
+[sub_resource type="FontVariation" id="FontVariation_38q0s"]
+base_font = ExtResource("2_ym6uf")
+variation_embolden = 0.35
+
+[sub_resource type="LabelSettings" id="LabelSettings_ym6uf"]
+font = ExtResource("2_ym6uf")
+font_size = 12
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+
+[node name="Node2D" type="Node2D" unique_id=1669035349]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=636011438]
+custom_maximum_size = Vector2(640, 360)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_hoaxh")
+
+[node name="Label" type="RichTextLabel" parent="." unique_id=1381148896]
+clip_contents = false
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 312.0
+offset_bottom = 51.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3529412)
+theme_override_constants/shadow_outline_size = 0
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = SubResource("FontVariation_38q0s")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[wave][rainbow freq=0.1]You Escaped!"
+fit_content = true
+
+[node name="Label2" type="Label" parent="." unique_id=368814619]
+offset_left = 8.0
+offset_top = 336.0
+offset_right = 264.0
+offset_bottom = 353.0
+text = "Press SPACE to go back to the menu."
+label_settings = SubResource("LabelSettings_ym6uf")
+script = ExtResource("3_rg0k8")
