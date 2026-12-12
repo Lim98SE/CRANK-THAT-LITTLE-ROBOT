@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://c4y2y5wnev77n" path="res://tooltips.png" id="17_1idop"]
 [ext_resource type="PackedScene" uid="uid://dvnv173stbb0s" path="res://pause_menu.tscn" id="18_beq0j"]
 [ext_resource type="PackedScene" uid="uid://cd5smaluervnu" path="res://level_bg.tscn" id="19_nauge"]
+[ext_resource type="Texture2D" uid="uid://qeivnlxlr6gr" path="res://brake_tutorial.png" id="20_ycv2e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ol83"]
 size = Vector2(64, 16)
@@ -391,12 +392,6 @@ position = Vector2(672, 168)
 texture = ExtResource("16_rjtee")
 hframes = 5
 
-[node name="Keys5" type="Sprite2D" parent="." unique_id=2005417441]
-position = Vector2(2184, 32)
-texture = ExtResource("16_rjtee")
-hframes = 5
-frame = 4
-
 [node name="Tooltips" type="Sprite2D" parent="." unique_id=296491824]
 position = Vector2(1872, 56)
 texture = ExtResource("17_1idop")
@@ -411,3 +406,8 @@ frame = 1
 [node name="PauseMenu" parent="." unique_id=310830634 instance=ExtResource("18_beq0j")]
 
 [node name="CanvasLayer2" parent="." unique_id=1725552802 instance=ExtResource("19_nauge")]
+
+[node name="BrakeTutorial" type="Sprite2D" parent="." unique_id=1934419314]
+z_index = -1
+position = Vector2(2232, -32)
+texture = ExtResource("20_ycv2e")

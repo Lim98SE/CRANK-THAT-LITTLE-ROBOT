@@ -12,7 +12,7 @@ config_version=5
 
 config/name="CRANK THAT LITTLE ROBOT"
 config/version="1.0.0"
-run/main_scene="uid://du73spsdvxcb"
+run/main_scene="uid://bdognu23bc5og"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/use_filter=false

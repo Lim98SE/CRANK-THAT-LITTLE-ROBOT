@@ -77,7 +77,6 @@ func hitToEleven():
 			velocity.x = abs(velocity.x) * target_scale
 			
 			fly_frames = 120
-			
 
 var fly_frames: int = 0
 
