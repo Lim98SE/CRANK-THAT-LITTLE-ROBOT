@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://d0anx5gtm15hu" path="res://keys.png" id="16_rjtee"]
 [ext_resource type="Texture2D" uid="uid://c4y2y5wnev77n" path="res://tooltips.png" id="17_1idop"]
 [ext_resource type="PackedScene" uid="uid://dvnv173stbb0s" path="res://pause_menu.tscn" id="18_beq0j"]
+[ext_resource type="PackedScene" uid="uid://cd5smaluervnu" path="res://level_bg.tscn" id="19_nauge"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ol83"]
 size = Vector2(64, 16)
@@ -333,6 +334,7 @@ shape = SubResource("RectangleShape2D_38q0s")
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=67124742]
 layer = -1
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="BackgroundLayer" unique_id=1305519789]
 anchors_preset = 15
@@ -407,3 +409,5 @@ vframes = 2
 frame = 1
 
 [node name="PauseMenu" parent="." unique_id=310830634 instance=ExtResource("18_beq0j")]
+
+[node name="CanvasLayer2" parent="." unique_id=1725552802 instance=ExtResource("19_nauge")]

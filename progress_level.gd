@@ -15,8 +15,16 @@ func _ready() -> void:
 		
 		for i in range(3):
 			%Chips.get_child(i).modulate = Color("#00000080")
+		
+		%LevelTime.text = "NOT PLAYED"
 			
 		return
+	
+	if SaveManager.save_file["beaten_levels"][index] == true:
+		%LevelTime.text = "RECORD: %s" % LevelManager.format_time(SaveManager.save_file["records"][index])
+	
+	else:
+		%LevelTime.text = "NOT PLAYED"
 
 	%LevelName.text = LevelManager.LevelNames[index]
 	

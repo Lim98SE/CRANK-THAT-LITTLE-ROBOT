@@ -22,6 +22,15 @@ shadow_size = 0
 shadow_color = Color(0, 0, 0, 0.28235295)
 shadow_offset = Vector2(2, 2)
 
+[sub_resource type="LabelSettings" id="LabelSettings_o8rtf"]
+font = ExtResource("2_o8rtf")
+font_size = 12
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.28235295)
+shadow_offset = Vector2(2, 2)
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=2036879619]
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1860273694]
@@ -47,3 +56,9 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "INTRODUCTION"
 label_settings = SubResource("LabelSettings_6mhcv")
+
+[node name="Timer" type="Label" parent="VBoxContainer" unique_id=180647083]
+unique_name_in_owner = true
+layout_mode = 2
+text = "INTRODUCTION"
+label_settings = SubResource("LabelSettings_o8rtf")

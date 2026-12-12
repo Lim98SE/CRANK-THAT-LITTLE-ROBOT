@@ -10,10 +10,18 @@ var default_save_file: Dictionary = {
 	"beaten_levels": [false, false, false],
 	"visited_levels": [false, false, false],
 	
-	"volume_sfx": 100,
-	"volume_music": 100,
-	"fullscreen": true
+	"volume_sfx": 0,
+	"volume_music": 0,
+	"fullscreen": true,
+	
+	"records": [
+		100000000,
+		100000000,
+		100000000
+	]
 }
+
+var first_time: bool = false
 
 var save_file: Dictionary = default_save_file.duplicate()
 
@@ -27,7 +35,11 @@ func load_save():
 		handler.store_string(JSON.stringify(default_save_file))
 		handler.close()
 		save_file = default_save_file.duplicate()
+		
+		first_time = true
 		return
+	
+	first_time = false
 		
 	handler = FileAccess.open(SAVE_PATH, FileAccess.READ)
 	
@@ -46,6 +58,3 @@ func save():
 	var handler: FileAccess
 	handler = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	handler.store_string(JSON.stringify(save_file))
-
-func _ready() -> void:
-	load_save()

@@ -31,6 +31,16 @@ func change_scenes():
 			SaveManager.save_file["visited_levels"][scene.level_index] = true
 			
 			SaveManager.save()
+			
+			LevelManager.timer_running = true
+			LevelManager.timer = 0
+			
+			print("reset the timer!")
+		
+		else:
+			LevelManager.timer_running = false
+			
+			print(LevelManager.timer)
 		
 		LevelManager.current_id = scene.level_index
 	

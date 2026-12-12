@@ -93,6 +93,7 @@ var pickup_cooldown: int = 0
 func _physics_process(delta: float) -> void:
 	if !alive:
 		$SpriteRoot.rotation_degrees = lerpf($SpriteRoot.rotation_degrees, 0, 0.05)
+		$EngineRun.pitch_scale = lerpf($EngineRun.pitch_scale, 0, 0.1)
 		
 		return
 	

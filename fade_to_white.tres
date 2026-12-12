@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://lwe8306nrq4n"]
+
+[ext_resource type="Shader" uid="uid://de48spnf554dt" path="res://res_chip.gdshader" id="1_jk8cc"]
+
+[resource]
+shader = ExtResource("1_jk8cc")
+shader_parameter/fade_white = 0.0

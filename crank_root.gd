@@ -40,6 +40,7 @@ func _physics_process(delta: float) -> void:
 			if get_global_mouse_position().x > to_global(Vector2(80, 0)).x:
 				$CrankHandle.global_position.x = get_global_mouse_position().x
 				%ValueLabel.text = "11"
+				CrankManager.crank_value = angle_max
 				return
 			
 			else:

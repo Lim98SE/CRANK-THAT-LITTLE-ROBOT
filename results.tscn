@@ -10,7 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://yh8klacr5k1a" path="res://chip.png" id="7_pxnt6"]
 [ext_resource type="Script" uid="uid://dwmma2kaslab4" path="res://chips.gd" id="7_vys4n"]
 [ext_resource type="LabelSettings" uid="uid://dt2qkpknhwnt2" path="res://level_select_text.tres" id="8_n2gsa"]
+[ext_resource type="Shader" uid="uid://de48spnf554dt" path="res://res_chip.gdshader" id="10_5lj77"]
+[ext_resource type="FontFile" uid="uid://byqbfmsj4g6fd" path="res://digits.png" id="10_a1kw8"]
 [ext_resource type="AudioStream" uid="uid://c2fgii67vurlp" path="res://Music/1. Title.mp3" id="11_0gb23"]
+[ext_resource type="AudioStream" uid="uid://fjp58txjkxma" path="res://type.wav" id="11_gisuu"]
+[ext_resource type="AudioStream" uid="uid://bob8iht80ohfh" path="res://chipGot.wav" id="11_nov4h"]
+[ext_resource type="PackedScene" uid="uid://dnbvxcwvimbid" path="res://menu_bg.tscn" id="12_cjssp"]
+[ext_resource type="AudioStream" uid="uid://dehfbt8k6l7bb" path="res://getChip.mp3" id="12_nasgi"]
+[ext_resource type="AudioStream" uid="uid://cny5s2q8u85hk" path="res://chipFail.wav" id="12_ssddn"]
+[ext_resource type="AudioStream" uid="uid://cvqtckda0c7xr" path="res://got_all_chips.mp3" id="13_nmtm7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pxnt6"]
 font = ExtResource("3_e1an3")
@@ -30,6 +38,24 @@ shadow_color = Color(0, 0, 0, 0.40784314)
 [sub_resource type="LabelSettings" id="LabelSettings_38q0s"]
 font = ExtResource("4_e1an3")
 font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_hcqta"]
+font = ExtResource("10_a1kw8")
+font_size = 32
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.37254903)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_b6jrs"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("11_gisuu")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5lj77"]
+shader = ExtResource("10_5lj77")
+shader_parameter/fade_white = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ojlvc"]
 atlas = ExtResource("7_pxnt6")
@@ -144,19 +170,40 @@ animations = [{
 "speed": 20.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a1kw8"]
+shader = ExtResource("10_5lj77")
+shader_parameter/fade_white = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gisuu"]
+shader = ExtResource("10_5lj77")
+shader_parameter/fade_white = 0.0
+
+[sub_resource type="Gradient" id="Gradient_nmtm7"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333, 1)
+colors = PackedColorArray(0.9607843, 0.33333334, 0.3647059, 1, 1, 0.63529414, 0.078431375, 1, 1, 0.92156863, 0.34117648, 1, 0.2, 0.59607846, 0.29411766, 1, 0, 0.8039216, 0.9764706, 1, 0.9529412, 0.5372549, 0.9607843, 1, 1, 1, 1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 6
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nmtm7"]
+gradient = SubResource("Gradient_nmtm7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_38q0s"]
+particle_flag_disable_z = true
+angle_min = -360.0
+angle_max = 360.00003
+direction = Vector3(1, -1, 0)
+initial_velocity_min = 300.0
+initial_velocity_max = 500.0
+gravity = Vector3(0, 500, 0)
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 99.99999
+scale_min = 2.0
+scale_max = 4.0
+color_initial_ramp = SubResource("GradientTexture1D_nmtm7")
+
 [node name="Results" type="Node2D" unique_id=1709574034]
 script = ExtResource("1_qhdta")
-
-[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1911029669]
-layer = -1
-
-[node name="ColorRect" type="ColorRect" parent="BackgroundLayer" unique_id=1560448119]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.05490196, 0.02745098, 0.105882354, 1)
 
 [node name="CrankLabel2" type="Label" parent="." unique_id=2320981]
 offset_left = 136.0
@@ -226,22 +273,109 @@ prop_name = "last_level_number"
 [node name="Chips" type="Node2D" parent="." unique_id=1831505599]
 script = ExtResource("7_vys4n")
 
+[node name="Timer" type="Label" parent="Chips" unique_id=1555488791]
+offset_top = 184.0
+offset_right = 640.0
+offset_bottom = 248.0
+text = "00:00"
+label_settings = SubResource("LabelSettings_hcqta")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tock" type="AudioStreamPlayer" parent="Chips/Timer" unique_id=217462679]
+stream = SubResource("AudioStreamRandomizer_b6jrs")
+max_polyphony = 16
+bus = &"SFX"
+
+[node name="Record" type="RichTextLabel" parent="Chips/Timer" unique_id=1046115932]
+visible = false
+clip_contents = false
+layout_mode = 0
+offset_left = 264.0
+offset_top = 72.0
+offset_right = 376.0
+offset_bottom = 112.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("3_e1an3")
+bbcode_enabled = true
+text = "[rainbow freq=0.05][wave]New record!"
+fit_content = true
+scroll_active = false
+
+[node name="DevTime" type="RichTextLabel" parent="Chips/Timer" unique_id=645848523]
+visible = false
+layout_mode = 0
+offset_top = 48.0
+offset_right = 640.0
+offset_bottom = 72.0
+theme_override_fonts/normal_font = ExtResource("3_e1an3")
+theme_override_fonts/bold_font = ExtResource("10_a1kw8")
+bbcode_enabled = true
+text = "00:00 BEHIND DEV TIME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Chip1" type="AnimatedSprite2D" parent="Chips" unique_id=1844518008]
+material = SubResource("ShaderMaterial_5lj77")
 position = Vector2(240, 136)
 sprite_frames = SubResource("SpriteFrames_vys4n")
 autoplay = "default"
 
 [node name="Chip3" type="AnimatedSprite2D" parent="Chips" unique_id=1656234494]
+material = SubResource("ShaderMaterial_a1kw8")
 position = Vector2(400, 136)
 sprite_frames = SubResource("SpriteFrames_vys4n")
 autoplay = "default"
 
 [node name="Chip2" type="AnimatedSprite2D" parent="Chips" unique_id=309100491]
+material = SubResource("ShaderMaterial_gisuu")
 position = Vector2(320, 136)
 sprite_frames = SubResource("SpriteFrames_vys4n")
 autoplay = "default"
+
+[node name="ChipGot" type="AudioStreamPlayer" parent="Chips" unique_id=799258269]
+stream = ExtResource("11_nov4h")
+bus = &"ChipSFXBus"
+
+[node name="ChipFailure" type="AudioStreamPlayer" parent="Chips" unique_id=1707025643]
+stream = ExtResource("12_ssddn")
+bus = &"SFX"
+
+[node name="GotAllChips" type="AudioStreamPlayer" parent="Chips" unique_id=2014661546]
+stream = ExtResource("13_nmtm7")
+bus = &"SFX"
+
+[node name="NewRecord" type="AudioStreamPlayer" parent="Chips" unique_id=425069938]
+stream = ExtResource("12_nasgi")
+volume_db = -10.0
+bus = &"ChipSFXBus"
+
+[node name="ConfettiLeft" type="GPUParticles2D" parent="Chips" unique_id=1471943694]
+position = Vector2(0, 360)
+emitting = false
+amount = 30
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_rect = Rect2(0, -360, 640, 360)
+process_material = SubResource("ParticleProcessMaterial_38q0s")
+
+[node name="ConfettiRight" type="GPUParticles2D" parent="Chips" unique_id=901796978]
+position = Vector2(640, 360)
+scale = Vector2(-1, 1)
+emitting = false
+amount = 30
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_rect = Rect2(0, -360, 640, 360)
+process_material = SubResource("ParticleProcessMaterial_38q0s")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1064862555]
 stream = ExtResource("11_0gb23")
 autoplay = true
 bus = &"Music"
+
+[node name="BackgroundLayer" parent="." unique_id=1585180192 instance=ExtResource("12_cjssp")]

@@ -16,6 +16,8 @@ func _ready() -> void:
 		LoadManager.start_loading("res://level1.tscn")
 		)
 	
+	SaveManager.load_save()
+	
 #	disable in final build
 ##
 	#LoadManager.start_loading("res://final_cutscene.tscn")

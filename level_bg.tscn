@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cd5smaluervnu"]
+
+[ext_resource type="Texture2D" uid="uid://dvybhx17he282" path="res://bg_wave.png" id="1_e0fad"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1725552802]
+layer = -4
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2133438901]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05490196, 0.02745098, 0.105882354, 1)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1502954680]
+
+[node name="BackHills" type="Sprite2D" parent="Parallax2D" unique_id=615434859]
+modulate = Color(0.082799956, 0.0342, 0.18, 1)
+texture_repeat = 2
+position = Vector2(0, 64)
+texture = ExtResource("1_e0fad")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 771)
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=641420751]
+
+[node name="BackHills" type="Sprite2D" parent="Parallax2D2" unique_id=1391379170]
+modulate = Color(0.14313005, 0.0338, 0.26, 1)
+texture_repeat = 2
+position = Vector2(0, 176)
+texture = ExtResource("1_e0fad")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 771)

@@ -1,13 +1,13 @@
 extends Node
 
-var timer_running: bool = true
+var timer_running: bool = false
 var timer: float = 0
 var current_id: int = 0
 
 var last_level_id: int = 0
 var last_level_number: int:
 	get(): return last_level_id + 1
-var last_level_name: String = ""
+var last_level_name: String = "TEST LEVEL"
 
 const LevelNames: Array[String] = [
 	"INTRODUCTION",
@@ -22,9 +22,13 @@ const Levels: Array[String] = [
 	"res://final_cutscene.tscn"
 ]
 
+const Records: Array[int] = [
+	45000, 36000, 46000
+]
+
 var timer_ms: int:
 	get():
-		return floor(timer * 1000)
+		return ceil(timer * 1000)
 
 func _physics_process(delta: float) -> void:
 	if timer_running:
